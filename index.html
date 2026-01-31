@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advance Happy Birthday 🎉</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body class="bg-gradient-to-b from-pink-100 to-purple-200 text-gray-800">
+
+<!-- 🎉 HERO SECTION -->
+<section class="min-h-screen flex flex-col justify-center items-center text-center px-6">
+  <h1 class="text-4xl md:text-6xl font-bold mb-4">
+    🎂 Happy Birthday <span class="text-pink-600">My Dear Friend</span>
+  </h1>
+
+  <p class="text-lg md:text-xl italic mb-6">
+    Counting down to a very special day 💖
+  </p>
+
+  <div class="bg-white shadow-lg rounded-xl px-8 py-6">
+    <p class="text-xl font-semibold mb-2">Countdown to Feb 18 🎈</p>
+    <div id="countdown" class="text-2xl font-mono text-purple-600"></div>
+  </div>
+</section>
+
+<!-- 📸 PHOTO GALLERY -->
+<section class="py-16 px-6 bg-white">
+  <h2 class="text-3xl font-bold text-center mb-10">
+    📸 Beautiful Memories
+  </h2>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+    <div onclick="showMemory('That smile made the day unforgettable 💕')" class="cursor-pointer">
+      <img src="https://via.placeholder.com/300" class="rounded-xl shadow-lg hover:scale-105 transition">
+    </div>
+
+    <div onclick="showMemory('A memory I will always keep in my heart ✨')" class="cursor-pointer">
+      <img src="https://via.placeholder.com/300" class="rounded-xl shadow-lg hover:scale-105 transition">
+    </div>
+
+    <div onclick="showMemory('Pure happiness and laughter 🌸')" class="cursor-pointer">
+      <img src="https://via.placeholder.com/300" class="rounded-xl shadow-lg hover:scale-105 transition">
+    </div>
+  </div>
+
+  <p id="memoryText" class="text-center mt-8 text-xl italic text-purple-700"></p>
+</section>
+
+<!-- 💖 REASONS SECTION -->
+<section class="py-16 px-6 bg-gradient-to-r from-purple-100 to-pink-100">
+  <h2 class="text-3xl font-bold text-center mb-10">
+    💖 Reasons Why You’re Awesome
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+    <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+      <h3 class="text-xl font-semibold mb-2">Your Kind Heart</h3>
+      <p>You make everyone feel loved and valued.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+      <h3 class="text-xl font-semibold mb-2">Your Smile</h3>
+      <p>It lights up every room you enter.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+      <h3 class="text-xl font-semibold mb-2">Your Strength</h3>
+      <p>You inspire people just by being you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 🌟 FOOTER -->
+<footer class="py-6 text-center text-sm text-gray-700">
+  Made with 💕 just for you
+</footer>
+
+<!-- 🎊 JAVASCRIPT -->
+<script>
+  /* 🎉 CONFETTI ON PAGE LOAD */
+  window.onload = () => {
+    confetti({
+      particleCount: 200,
+      spread: 120,
+      origin: { y: 0.6 }
+    });
+  };
+
+  /* ⏳ COUNTDOWN TIMER – FEB 18 */
+  const birthday = new Date("2026-02-18T00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = birthday - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML =
+        "🎉🎂 HAPPY BIRTHDAY 🎂🎉";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  }, 1000);
+
+  /* 💬 MEMORY TEXT */
+  function showMemory(text) {
+    document.getElementById("memoryText").innerText = text;
+  }
+</script>
+
+</body>
+</html>
